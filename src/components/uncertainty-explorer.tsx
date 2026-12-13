@@ -308,6 +308,7 @@ function decadeTicks(lo: number, hi: number): number[] {
 // without wrapping mid-phrase.
 const AXIS_SHORT: Record<string, string> = {
   alpha_C: "α_C",
+  alpha_C_ice: "α_C,ice",
   FSC: "FSC",
   T_amb: "T_amb",
   N0: "N₀",
@@ -319,6 +320,7 @@ const AXIS_SHORT: Record<string, string> = {
 
 const AXIS_UNIT: Record<string, string> = {
   alpha_C: "water accommodation",
+  alpha_C_ice: "ice deposition accommodation",
   FSC: "fuel sulfur, ppm",
   T_amb: "ambient temp., K",
   N0: "initial dilution, kg/kg",
@@ -349,7 +351,7 @@ const AXIS_GROUPS: { title: string; note: string; axes: string[] }[] = [
   {
     title: "Assumptions",
     note: "model parameters with no measured value",
-    axes: ["alpha_C", "tau_m", "soot_dD"],
+    axes: ["alpha_C", "alpha_C_ice", "tau_m", "soot_dD"],
   },
 ];
 
@@ -370,7 +372,7 @@ function groupAxes(axes: string[]) {
 function formatAxisValue(axis: string, v: number): string {
   if (axis === "soot") return formatPow10(v);
   if (axis === "tau_m") return v.toFixed(3);
-  if (axis === "alpha_C") return String(v);
+  if (axis === "alpha_C" || axis === "alpha_C_ice") return String(v);
   return Number.isInteger(v) ? String(v) : String(v);
 }
 
@@ -728,7 +730,7 @@ export function UncertaintyExplorer() {
         eyebrow="Uncertainty"
         title="How much of the contrail-ice signal is parameter uncertainty?"
         description={
-          "Every curve pyEPM can draw through AEI(ice) against EI(soot), given six " +
+          "Every curve pyEPM can draw through AEI(ice) against EI(soot), given seven " +
           "parameters swept across their plausible ranges. The shaded region is the " +
           "full spread of model outcomes at each soot value; narrow it by fixing " +
           "parameters you are willing to commit to, and watch how much of the band " +
@@ -1081,8 +1083,9 @@ export function UncertaintyExplorer() {
               <strong className="text-[var(--accent-deep)]">
                 It is a range, not a confidence interval.
               </strong>{" "}
-              The grid is a full factorial with 3–15 uniformly spaced values per
-              axis and no argued prior over them. A percentile band would imply
+              The grid is a full factorial with 2–15 values per axis and no
+              argued prior over them. FSC and T_amb sit at the conditions the
+              measured flights were flown at rather than on a uniform spacing. A percentile band would imply
               a rigour the design does not have, so the shading is the outright
               minimum and maximum of the selected cross-product.
             </p>
@@ -1096,9 +1099,18 @@ export function UncertaintyExplorer() {
             </p>
             <p>
               <strong className="text-[var(--accent-deep)]">
+                α_C,ice moves ice deposition only.
+              </strong>{" "}
+              Water accommodation on liquid is held at 1. The 0.5 value is the
+              ice-deposition coefficient the contrail literature specifies.
+              Earlier tests put its effect on total ice at roughly 1–12%,
+              largest when soot is scarce.
+            </p>
+            <p>
+              <strong className="text-[var(--accent-deep)]">
                 Grid resolution contributes a few percent.
               </strong>{" "}
-              Sulfur ice does not fully grid-converge; the campaign ran at 1,028
+              Sulfur ice does not fully grid-converge; the campaign ran at 608
               sulfur bins to keep that residual well inside the error budget. It
               is negligible against a band that is decades wide.
             </p>

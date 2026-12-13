@@ -1,32 +1,32 @@
 {
   "format": "pyepm-uncertainty-cube/v1",
-  "generated_utc": "2026-08-03T15:03:18.052586+00:00",
+  "generated_utc": "2026-12-13T20:00:28.104132+00:00",
   "binary_file": "uncertainty_v1.bin",
   "dtype": "float32",
   "byte_order": "little",
   "shape_order": [
     "variable",
     "soot",
+    "alpha_C_ice",
     "T_exit",
     "soot_dD",
-    "alpha_C",
-    "FSC",
-    "T_amb",
     "N0",
-    "tau_m"
+    "tau_m",
+    "T_amb",
+    "FSC"
   ],
   "shape": [
     8,
     15,
     2,
+    2,
+    2,
     3,
-    4,
-    5,
-    7,
     3,
-    4
+    8,
+    11
   ],
-  "n_bytes_expected": 4838400,
+  "n_bytes_expected": 3041280,
   "variables": [
     "total_ice_per_kgfuel",
     "soot_ice_per_kgfuel",
@@ -66,36 +66,17 @@
       4393970560760786.0,
       1e+16
     ],
+    "alpha_C_ice": [
+      1.0,
+      0.5
+    ],
     "T_exit": [
       600.0,
       500.0
     ],
     "soot_dD": [
       1.0,
-      0.41,
-      0.2
-    ],
-    "alpha_C": [
-      1.0,
-      0.4,
-      0.1,
-      0.05
-    ],
-    "FSC": [
-      3.0,
-      100.0,
-      200.0,
-      500.0,
-      1350.0
-    ],
-    "T_amb": [
-      211.0,
-      213.0,
-      215.0,
-      217.0,
-      219.0,
-      221.0,
-      223.0
+      0.41
     ],
     "N0": [
       50.0,
@@ -103,33 +84,59 @@
       70.0
     ],
     "tau_m": [
-      0.003,
-      0.007,
+      0.006,
       0.01,
       0.014
+    ],
+    "T_amb": [
+      213.0,
+      214.0,
+      215.0,
+      216.0,
+      217.0,
+      218.0,
+      219.0,
+      220.0
+    ],
+    "FSC": [
+      3.0,
+      4.1,
+      7.0,
+      70.0,
+      75.0,
+      125.0,
+      192.0,
+      211.0,
+      505.0,
+      570.0,
+      1350.0
     ]
   },
   "axis_scaling_hint": {
     "soot": "log",
+    "alpha_C_ice": "linear",
     "T_exit": "linear",
     "soot_dD": "linear",
-    "alpha_C": "linear",
-    "FSC": "log",
-    "T_amb": "linear",
     "N0": "linear",
-    "tau_m": "log"
+    "tau_m": "log",
+    "T_amb": "linear",
+    "FSC": "log"
   },
   "axis_keys": {
     "soot": "Soot [#/kg_fuel] (double)",
+    "alpha_C_ice": "Water vapour mass accommodation coefficient on ice [alpha_C_ice, -] (double)",
     "T_exit": "Plume exit temp. [K] (double)",
     "soot_dD": "Soot primary particle to aggregate diameter ratio [d/D] (double)",
-    "alpha_C": "Water vapour mass accommodation coefficient [alpha_C, -] (double)",
-    "FSC": "FSC [ppm] (double)",
-    "T_amb": "Temperature [K] (double)",
     "N0": "Initial dilution [kg_air/kg_fuel] (double)",
-    "tau_m": "Jet mixing time tau_m [s] (double)"
+    "tau_m": "Jet mixing time tau_m [s] (double)",
+    "T_amb": "Temperature [K] (double)",
+    "FSC": "FSC [ppm] (double)"
   },
   "axis_baseline": {
+    "alpha_C_ice": {
+      "value": 1.0,
+      "index": 0
+    },
     "T_exit": {
       "value": 600.0,
       "index": 0
@@ -138,25 +145,21 @@
       "value": 1.0,
       "index": 0
     },
-    "alpha_C": {
-      "value": 1.0,
-      "index": 0
-    },
-    "FSC": {
-      "value": 1350.0,
-      "index": 4
-    },
-    "T_amb": {
-      "value": 215.0,
-      "index": 2
-    },
     "N0": {
       "value": 60.0,
       "index": 1
     },
     "tau_m": {
       "value": 0.01,
+      "index": 1
+    },
+    "T_amb": {
+      "value": 215.0,
       "index": 2
+    },
+    "FSC": {
+      "value": 1350.0,
+      "index": 10
     },
     "soot": {
       "value": 1000000000000.0,
@@ -185,17 +188,17 @@
       }
     }
   },
-  "decomposition_max_relative_residual": 1.7272481045438326e-07,
+  "decomposition_max_relative_residual": 1.3183870350985671e-07,
   "charged_subset_max_relative_residual": 1.0,
   "source_campaign": {
-    "name": "uncertainty_8d",
-    "array_job_id": "614268",
-    "run_dir": "/home/mlogrono/data/mlogrono/slurm_jobs/pyEPM/spring2026/uncertainty_analysis/uncertainty_6d",
-    "submitted_utc": "2026-07-29T22:04:32.751239+00:00",
-    "n_cases": 151200,
-    "pyepm_git_sha": "0c2d210b24fecd52be7efb69d01946f9da73aa39",
+    "name": "uncertainty_meas",
+    "array_job_id": "32865758",
+    "run_dir": "/orcd/pool/006/mlogrono/sweeps/dec2026/uncertainty_meas",
+    "submitted_utc": "2026-12-13T02:44:20.052950+00:00",
+    "n_cases": 95040,
+    "pyepm_git_sha": "9d088d423125e417ea2605f37cfb307431907dd6",
     "pyepm_git_dirty": true,
-    "base_input_sha256": "cc095f859dcca02beab92869eac758f24e981fe28e6efb76fe4d1bacb1888a92",
+    "base_input_sha256": "09a9ce89752172d89e54ee5447782e13e60eb969a61f50e13eb9b952e635e3da",
     "fixed": [
       {
         "alias": "n_log_bins",
@@ -204,7 +207,7 @@
           "PARAMETER MENU",
           "AEROSOL SUBMENU"
         ],
-        "value": 1000
+        "value": 520
       },
       {
         "alias": "n_molecular_bins",
@@ -213,7 +216,43 @@
           "PARAMETER MENU",
           "AEROSOL SUBMENU"
         ],
-        "value": 20
+        "value": 80
+      },
+      {
+        "alias": "alpha_C",
+        "key": "Water vapour mass accommodation coefficient [alpha_C, -] (double)",
+        "path": [
+          "PARAMETER MENU",
+          "AEROSOL SUBMENU"
+        ],
+        "value": 1.0
+      },
+      {
+        "alias": "EI_ions",
+        "key": "Ions [#/kg_fuel] (double)",
+        "path": [
+          "PARAMETER MENU",
+          "EMISSION INDICES SUBMENU"
+        ],
+        "value": 4.5e+17
+      },
+      {
+        "alias": "Sconv",
+        "key": "S to SO4 conv [%] (double)",
+        "path": [
+          "PARAMETER MENU",
+          "EMISSION INDICES SUBMENU"
+        ],
+        "value": 3.0
+      },
+      {
+        "alias": "sulfur_vpm",
+        "key": "Sulfur vPM [#/kg_fuel] (double)",
+        "path": [
+          "PARAMETER MENU",
+          "EMISSION INDICES SUBMENU"
+        ],
+        "value": 1e+17
       },
       {
         "alias": "RH_ice",
@@ -225,21 +264,66 @@
         "value": 110
       },
       {
-        "alias": "EI_ions",
-        "key": "Ions [#/kg_fuel] (double)",
+        "alias": "pressure",
+        "key": "Pressure [hPa] (double)",
         "path": [
           "PARAMETER MENU",
-          "EMISSION INDICES SUBMENU"
+          "METEOROLOGICAL PARAMETERS SUBMENU"
         ],
-        "value": 4.5e+17
+        "value": 229.195
+      },
+      {
+        "alias": "trajectory",
+        "key": "Plume dilution history [k15|<cfd name>] (string)",
+        "path": [
+          "PARAMETER MENU",
+          "EPM SIMULATION PARAMETERS SUBMENU"
+        ],
+        "value": "k15"
+      },
+      {
+        "alias": "imn_mode",
+        "key": "IMN thermodynamic mode [physical|yu2024_acm_full] (string)",
+        "path": [
+          "PARAMETER MENU",
+          "EPM SIMULATION PARAMETERS SUBMENU"
+        ],
+        "value": "yu2024_acm_full"
+      },
+      {
+        "alias": "neutral_sticking",
+        "key": "IMN neutral sticking [unity|yu1998|yu2001_a0p6] (string)",
+        "path": [
+          "PARAMETER MENU",
+          "EPM SIMULATION PARAMETERS SUBMENU"
+        ],
+        "value": "yu2001_a0p6"
+      },
+      {
+        "alias": "t_final",
+        "key": "Final simulation time [s] (double)",
+        "path": [
+          "PARAMETER MENU",
+          "EPM SIMULATION PARAMETERS SUBMENU"
+        ],
+        "value": 1.0
+      },
+      {
+        "alias": "n_timesteps",
+        "key": "Number of timesteps [-] (int)",
+        "path": [
+          "PARAMETER MENU",
+          "EPM SIMULATION PARAMETERS SUBMENU"
+        ],
+        "value": 1000
       }
     ]
   },
-  "gather_pyepm_git_sha": "0c2d210b24fecd52be7efb69d01946f9da73aa39",
-  "campaign_manifest_sha256": "f423caa9be6d6901f5a436cbbb7ab5a0949ce6af7773ebbd57b5bdeae5bb032f",
+  "gather_pyepm_git_sha": "db925ba4cd422a4d77d90b4396a8f625aa2c7f5d",
+  "campaign_manifest_sha256": "e2c81d1059b8b8a0ba1080dc4d724b4d67f2f1422c5e0a5bfc3e9166d42f900c",
   "coverage": {
-    "n_cases": 151200,
-    "n_present": 151200,
+    "n_cases": 95040,
+    "n_present": 95040,
     "n_missing": 0,
     "complete": true,
     "missing_case_paths": [],
